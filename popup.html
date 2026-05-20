@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      width: 260px;
+      margin: 0;
+      padding: 14px 16px;
+      background: #fdfaf3;
+      color: #2a2a2a;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin: 6px 0;
+    }
+    kbd {
+      background: #eee;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      background: #2a2a2a;
+      color: #fdfaf3;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #444; }
+    button.secondary { background: #ddd; color: #333; }
+    .note {
+      font-size: 11px;
+      color: #777;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+    a { color: #444; }
+  </style>
+</head>
+<body>
+  <h1>Class Countdown</h1>
+  <div class="row"><span>Start / cycle / pause</span><kbd>Alt+Shift+T</kbd></div>
+  <div class="row"><span>Double-press</span><span>Reset</span></div>
+
+  <button id="btn-trigger">Trigger</button>
+  <button id="btn-reset" class="secondary">Reset</button>
+
+  <div class="note">
+    Press to cycle: 15s → 30s → 1:00 → 1:30 → 2:00 → 2:30 → 3:00 → +30s each.
+    After 3s of no presses, timer starts.
+    Rebind shortcut at <a href="#" id="shortcuts-link">chrome://extensions/shortcuts</a>.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

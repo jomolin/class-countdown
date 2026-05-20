@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Class Countdown",
+  "version": "1.0.0",
+  "description": "Quick classroom countdown timer with cycling duration and double-press reset.",
+  "permissions": ["alarms", "storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Class Countdown",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "trigger": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Start / cycle duration / pause / dismiss alarm (double-press to reset)"
+    }
+  }
+}
